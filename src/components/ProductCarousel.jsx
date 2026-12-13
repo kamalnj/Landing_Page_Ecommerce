@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import SmartImage from './SmartImage'
 
-export default function ProductCarousel({ images, name, badge }) {
+export default function ProductCarousel({ images, name, badge, imageAlts, linkImages = false }) {
   const [i, setI] = useState(0)
   const startX = useRef(null)
   const move = (step) => setI((v) => (v + step + images.length) % images.length)
@@ -16,7 +16,13 @@ export default function ProductCarousel({ images, name, badge }) {
   return (
     <div>
       <div className="relative" onTouchStart={(e) => { startX.current = e.touches[0].clientX }} onTouchEnd={swipe}>
-        <SmartImage key={images[i]} src={images[i]} alt={`${name} - صورة ${i + 1}`} className="aspect-3/4" fit="object-contain" />
+        {linkImages ? (
+          <a href={images[i]} target="_blank" rel="noopener noreferrer" aria-label="تكبير صورة رأي الزبونة">
+            <SmartImage key={images[i]} src={images[i]} alt={imageAlts?.[i] || `${name} - صورة ${i + 1}`} className="aspect-3/4" fit="object-contain" />
+          </a>
+        ) : (
+          <SmartImage key={images[i]} src={images[i]} alt={imageAlts?.[i] || `${name} - صورة ${i + 1}`} className="aspect-3/4" fit="object-contain" />
+        )}
         {badge && <span className="absolute start-2 bottom-2 bg-ivory px-2.5 py-1 text-xs font-medium">{badge}</span>}
         {images.length > 1 && <>
           <button type="button" onClick={() => move(-1)} aria-label={`الصورة السابقة: ${name}`} className={`${arrow} start-2`}><ChevronRight size={18} /></button>

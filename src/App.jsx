@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Catalog from './components/Catalog'
 import OrderForm from './components/OrderForm'
+import Reviews from './components/Reviews'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 
@@ -15,6 +16,7 @@ export default function App() {
       </header>
       <main>
         <Catalog onOrder={order} />
+        <Reviews />
         <OrderForm code={code} onCodeChange={setCode} />
       </main>
       <Footer />
