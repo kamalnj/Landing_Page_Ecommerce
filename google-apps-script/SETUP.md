@@ -18,5 +18,6 @@ Do not use the test URL ending in `/dev`: it works only for the Google account t
 ## Notes
 
 - The first order automatically creates the headers and `Orders` tab.
+- If e-mail notifications are enabled, the notification includes the exact Google Sheet link and tab where the order was stored.
 - The website submits to Apps Script in `no-cors` mode, which is required for a public Apps Script endpoint. The customer receives the confirmation once the browser has handed off the order; review the sheet after the first test order.
 - Keep the Web app URL public, but do not publish your spreadsheet ID or share its editing link.

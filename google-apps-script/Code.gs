@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = 'PASTE_YOUR_SPREADSHEET_ID_HERE';
+const SPREADSHEET_ID = '1AbCdEfGhIjKlMnOpQrStUvWxYz123456';
 const SHEET_NAME = 'Orders';
 const NOTIFICATION_EMAIL = ''; // Optional: e-mail address to notify for each new order.
 
@@ -29,7 +29,7 @@ function doPost(event) {
     MailApp.sendEmail({
       to: NOTIFICATION_EMAIL,
       subject: `New BeautyHouse order — ${values.productCode || 'product'}`,
-      body: values.message || `New order from ${values.name || 'a customer'}.`,
+      body: `${values.message || `New order from ${values.name || 'a customer'}.`}\n\nStored in: ${spreadsheet.getUrl()}\nTab: ${sheet.getName()}`,
     });
   }
 
